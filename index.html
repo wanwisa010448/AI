@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIN NI MIN - Artisan Flower Shop</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FDF8F3',
+                        sage: '#7A9E7E',
+                        'sage-light': '#A8C5AA',
+                        'sage-dark': '#5A7E5E',
+                        rose: '#D4A5A5',
+                        'rose-light': '#E8CFCF',
+                        forest: '#2D4739',
+                        blush: '#F5E6E0',
+                        'blush-dark': '#E8D5CC',
+                    },
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'serif'],
+                        sans: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* ========================================
+           CSS Custom Properties & Base Styles
+           ======================================== */
+        :root {
+            --bg: #FDF8F3;
+            --fg: #2D4739;
+            --muted: #7A9E7E;
+            --accent: #D4A5A5;
+            --card: #FFFFFF;
+            --border: #E8D5CC;
+            --sage: #7A9E7E;
+            --rose: #D4A5A5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg);
+            color: var(--fg);
+            overflow-x: hidden;
+        }
+        
+        /* ========================================
+           Typography Styles
+           ======================================== */
+        .font-display {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        /* ========================================
+           Custom Scrollbar
+           ======================================== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--sage);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5A7E5E;
+        }
+        
+        /* ========================================
+           Animated Background Blobs
+           ======================================== */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 20s ease-in-out infinite;
+        }
+        
+        .blob-1 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #A8C5AA 0%, #7A9E7E 100%);
+            top: 10%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+        
+        .blob-2 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #E8CFCF 0%, #D4A5A5 100%);
+            top: 50%;
+            right: -5%;
+            animation-delay: -5s;
+        }
+        
+        .blob-3 {
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(135deg, #A8C5AA 0%, #E8CFCF 100%);
+            bottom: 10%;
+            left: 30%;
+            animation-delay: -10s;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(30px, -30px) scale(1.05);
+            }
+            50% {
+                transform: translate(-20px, 20px) scale(0.95);
+            }
+            75% {
+                transform: translate(20px, 10px) scale(1.02);
+            }
+        }
+        
+        /* ========================================
+           Hero Section Styles
+           ======================================== */
+        .hero-pattern {
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(168, 197, 170, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(212, 165, 165, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.3) 0%, transparent 100%);
+        }
+        
+        /* ========================================
+           Navigation Styles
+           ======================================== */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--sage);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--sage);
+        }
+        
+        /* ========================================
+           Button Styles
+           ======================================== */
+        .btn-primary {
+            background: var(--sage);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary:hover {
+            background: #5A7E5E;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(122, 158, 126, 0.3);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--sage);
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid var(--sage);
+            cursor: pointer;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--sage);
+            color: white;
+        }
+        
+        /* ========================================
+           Card Styles
+           ======================================== */
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 20px rgba(45, 71, 57, 0.06);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(45, 71, 57, 0.12);
+        }
+        
+        .product-card img {
+            transition: transform 0.6s ease;
+        }
+        
+        .product-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* ========================================
+           Animation Classes
+           ======================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+        .reveal-delay-5 { transition-delay: 0.5s; }
+        .reveal-delay-6 { transition-delay: 0.6s; }
+        
+        /* ========================================
+           Cart Badge Animation
+           ======================================== */
+        .cart-badge {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        /* ========================================
+           Floating Elements
+           ======================================== */
+        .floating {
+            animation: gentleFloat 6s ease-in-out infinite;
+        }
+        
+        .floating-delay-1 { animation-delay: -2s; }
+        .floating-delay-2 { animation-delay: -4s; }
+        
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(3deg); }
+        }
+        
+        /* ========================================
+           Form Styles
+           ======================================== */
+        .form-input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--sage);
+            box-shadow: 0 0 0 4px rgba(122, 158, 126, 0.1);
+        }
+        
+        .form-input::placeholder {
+            color: #A0A0A0;
+        }
+        
+        /* ========================================
+           Mobile Menu
+           ======================================== */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        /* ========================================
+           Cart Sidebar
+           ======================================== */
+        .cart-sidebar {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .cart-sidebar.active {
+            transform: translateX(0);
+        }
+        
+        /* ========================================
+           Decorative Elements
+           ======================================== */
+        .leaf-decoration {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            opacity: 0.3;
+        }
+        
+        /* ========================================
+           Section Divider
+           ======================================== */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+        }
+        
+        /* ========================================
+           Toast Notification
+           ======================================== */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--forest);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 500;
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- ========================================
+         Navigation Header
+         ======================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-cream/80 backdrop-blur-lg border-b border-blush-dark/30">
+        <nav class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <a href="#home" class="font-display text-3xl font-semibold text-forest tracking-wide">
+                    MIN NI MIN
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <ul class="hidden md:flex items-center gap-10">
+                    <li><a href="#home" class="nav-link text-forest font-medium active">Home</a></li>
+                    <li><a href="#products" class="nav-link text-forest font-medium">Products</a></li>
+                    <li><a href="#about" class="nav-link text-forest font-medium">About</a></li>
+                    <li><a href="#contact" class="nav-link text-forest font-medium">Contact</a></li>
+                </ul>
+                
+                <!-- Cart & Mobile Menu -->
+                <div class="flex items-center gap-4">
+                    <!-- Cart Button -->
+                    <button id="cartBtn" class="relative p-2 text-forest hover:text-sage transition-colors" aria-label="Open cart">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="m1 1 4 4 2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span id="cartCount" class="cart-badge absolute -top-1 -right-1 bg-rose text-white text-xs w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+                    </button>
+                    
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobileMenuBtn" class="md:hidden p-2 text-forest" aria-label="Toggle menu">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- ========================================
+         Mobile Menu Overlay
+         ======================================== -->
+    <div id="mobileMenu" class="mobile-menu fixed inset-0 bg-cream z-40 md:hidden">
+        <div class="flex flex-col items-center justify-center h-full gap-8">
+            <a href="#home" class="nav-link text-2xl font-display text-forest">Home</a>
+            <a href="#products" class="nav-link text-2xl font-display text-forest">Products</a>
+            <a href="#about" class="nav-link text-2xl font-display text-forest">About</a>
+            <a href="#contact" class="nav-link text-2xl font-display text-forest">Contact</a>
+            <button id="closeMobileMenu" class="mt-8 text-sage" aria-label="Close menu">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+    
+    <!-- ========================================
+         Cart Sidebar
+         ======================================== -->
+    <div id="cartSidebar" class="cart-sidebar fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl">
+        <div class="flex flex-col h-full">
+            <!-- Cart Header -->
+            <div class="flex items-center justify-between p-6 border-b border-blush-dark/30">
+                <h2 class="font-display text-2xl text-forest">Your Cart</h2>
+                <button id="closeCart" class="p-2 text-forest hover:text-sage transition-colors" aria-label="Close cart">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Cart Items -->
+            <div id="cartItems" class="flex-1 overflow-y-auto p-6">
+                <p class="text-center text-gray-400 py-12">Your cart is empty</p>
+            </div>
+            
+            <!-- Cart Footer -->
+            <div class="p-6 border-t border-blush-dark/30 bg-blush/30">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-forest font-medium">Total</span>
+                    <span id="cartTotal" class="font-display text-2xl text-forest">$0.00</span>
+                </div>
+                <button class="btn-primary w-full justify-center">
+                    Checkout
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Cart Overlay -->
+    <div id="cartOverlay" class="fixed inset-0 bg-forest/20 z-40 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+    
+    <!-- ========================================
+         Hero Section (Home)
+         ======================================== -->
+    <section id="home" class="relative min-h-screen flex items-center hero-pattern overflow-hidden pt-20">
+        <!-- Animated Background Blobs -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        
+        <!-- Floating Decorative Elements -->
+        <div class="absolute top-32 right-20 floating hidden lg:block">
+            <svg width="80" height="80" viewBox="0 0 100 100" fill="none" opacity="0.4">
+                <path d="M50 0 C50 0 70 30 70 50 C70 70 50 100 50 100 C50 100 30 70 30 50 C30 30 50 0 50 0Z" fill="#7A9E7E"/>
+            </svg>
+        </div>
+        <div class="absolute bottom-40 left-20 floating floating-delay-1 hidden lg:block">
+            <svg width="60" height="60" viewBox="0 0 100 100" fill="none" opacity="0.3">
+                <circle cx="50" cy="50" r="40" fill="#D4A5A5"/>
+            </svg>
+        </div>
+        <div class="absolute top-1/2 right-1/4 floating floating-delay-2 hidden lg:block">
+            <svg width="40" height="40" viewBox="0 0 100 100" fill="none" opacity="0.25">
+                <path d="M50 0 L61 35 L97 35 L68 57 L79 91 L50 70 L21 91 L32 57 L3 35 L39 35 Z" fill="#A8C5AA"/>
+            </svg>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-6 w-full">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Hero Content -->
+                <div class="text-center lg:text-left">
+                    <p class="reveal text-sage font-medium tracking-widest uppercase mb-4">Artisan Flower Shop</p>
+                    <h1 class="reveal reveal-delay-1 font-display text-5xl sm:text-6xl lg:text-7xl text-forest leading-tight mb-6">
+                        Blooms that<br>
+                        <span class="italic text-sage-dark">speak</span> for you
+                    </h1>
+                    <p class="reveal reveal-delay-2 text-lg text-forest/70 max-w-lg mx-auto lg:mx-0 mb-10 leading-relaxed">
+                        Discover our handcrafted bouquets, designed with love and care to bring nature's elegance into your everyday moments.
+                    </p>
+                    <div class="reveal reveal-delay-3 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#products" class="btn-primary">
+                            Order Now
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                        <a href="#about" class="btn-secondary">Our Story</a>
+                    </div>
+                </div>
+                
+                <!-- Hero Image -->
+                <div class="reveal reveal-delay-4 relative">
+                    <div class="relative aspect-square max-w-lg mx-auto">
+                        <!-- Decorative Frame -->
+                        <div class="absolute inset-4 border-2 border-sage/20 rounded-full"></div>
+                        <div class="absolute inset-8 border border-rose/30 rounded-full"></div>
+                        
+                        <!-- Main Image Container -->
+                        <div class="absolute inset-0 rounded-full overflow-hidden bg-gradient-to-br from-sage-light/30 to-rose-light/30">
+                            <img 
+                                src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=600&h=600&fit=crop" 
+                                alt="Beautiful flower bouquet" 
+                                class="w-full h-full object-cover"
+                                loading="eager"
+                            >
+                        </div>
+                        
+                        <!-- Floating Badge -->
+                        <div class="absolute -bottom-4 -right-4 bg-white rounded-2xl shadow-lg p-4 floating">
+                            <p class="text-sage font-medium text-sm">Fresh Daily</p>
+                            <p class="font-display text-forest text-lg">100% Natural</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+            <span class="text-forest/50 text-sm">Scroll to explore</span>
+            <div class="w-6 h-10 border-2 border-forest/30 rounded-full flex justify-center pt-2">
+                <div class="w-1 h-2 bg-forest/50 rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ========================================
+         Products Section
+         ======================================== -->
+    <section id="products" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <p class="reveal text-sage font-medium tracking-widest uppercase mb-3">Our Collection</p>
+                <h2 class="reveal reveal-delay-1 font-display text-4xl sm:text-5xl text-forest mb-4">Handcrafted Bouquets</h2>
+                <p class="reveal reveal-delay-2 text-forest/60 max-w-xl mx-auto">Each arrangement is thoughtfully designed by our florists using the freshest seasonal blooms.</p>
+            </div>
+            
+            <!-- Category Filter -->
+            <div class="reveal reveal-delay-2 flex flex-wrap justify-center gap-3 mb-12">
+                <button class="category-btn active px-6 py-2 rounded-full border-2 border-sage text-sage font-medium transition-all hover:bg-sage hover:text-white" data-category="all">All</button>
+                <button class="category-btn px-6 py-2 rounded-full border-2 border-blush-dark text-forest/70 font-medium transition-all hover:border-sage hover:text-sage" data-category="bouquet">Bouquets</button>
+                <button class="category-btn px-6 py-2 rounded-full border-2 border-blush-dark text-forest/70 font-medium transition-all hover:border-sage hover:text-sage" data-category="single">Single Stems</button>
+                <button class="category-btn px-6 py-2 rounded-full border-2 border-blush-dark text-forest/70 font-medium transition-all hover:border-sage hover:text-sage" data-category="arrangement">Arrangements</button>
+            </div>
+            
+            <!-- Products Grid -->
+            <div id="productsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Products will be rendered by JavaScript -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- ========================================
+         About Section
+         ======================================== -->
+    <section id="about" class="py-24 bg-gradient-to-b from-blush/30 to-cream relative overflow-hidden">
+        <!-- Decorative Elements -->
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-sage/30 to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- About Images -->
+                <div class="reveal relative">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-4">
+                            <div class="rounded-2xl overflow-hidden aspect-[3/4] bg-white shadow-lg">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?w=400&h=500&fit=crop" 
+                                    alt="Florist at work" 
+                                    class="w-full h-full object-cover"
+                                    loading="lazy"
+                                >
+                            </div>
+                            <div class="rounded-2xl overflow-hidden aspect-square bg-white shadow-lg">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1533616688419-b7a585564566?w=300&h=300&fit=crop" 
+                                    alt="Fresh flowers" 
+                                    class="w-full h-full object-cover"
+                                    loading="lazy"
+                                >
+                            </div>
+                        </div>
+                        <div class="pt-8 space-y-4">
+                            <div class="rounded-2xl overflow-hidden aspect-square bg-white shadow-lg">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?w=300&h=300&fit=crop" 
+                                    alt="Flower arrangement" 
+                                    class="w-full h-full object-cover"
+                                    loading="lazy"
+                                >
+                            </div>
+                            <div class="rounded-2xl overflow-hidden aspect-[3/4] bg-white shadow-lg">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1455659817273-f96807779a8a?w=400&h=500&fit=crop" 
+                                    alt="Beautiful bouquet" 
+                                    class="w-full h-full object-cover"
+                                    loading="lazy"
+                                >
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Stats Card -->
+                    <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 bg-white rounded-2xl shadow-xl p-6 flex gap-8">
+                        <div class="text-center">
+                            <p class="font-display text-3xl text-sage">5+</p>
+                            <p class="text-forest/60 text-sm">Years</p>
+                        </div>
+                        <div class="w-px bg-blush-dark"></div>
+                        <div class="text-center">
+                            <p class="font-display text-3xl text-sage">2K+</p>
+                            <p class="text-forest/60 text-sm">Happy Clients</p>
+                        </div>
+                        <div class="w-px bg-blush-dark"></div>
+                        <div class="text-center">
+                            <p class="font-display text-3xl text-sage">50+</p>
+                            <p class="text-forest/60 text-sm">Varieties</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- About Content -->
+                <div class="lg:pl-8">
+                    <p class="reveal text-sage font-medium tracking-widest uppercase mb-3">Our Story</p>
+                    <h2 class="reveal reveal-delay-1 font-display text-4xl sm:text-5xl text-forest mb-6">Rooted in Passion,<br>Blooming with Love</h2>
+                    <div class="reveal reveal-delay-2 space-y-4 text-forest/70 leading-relaxed">
+                        <p>
+                            MIN NI MIN was born from a simple belief: flowers have the power to transform moments into memories. Founded in 2019, our boutique flower shop has grown from a small corner stall into a beloved destination for flower enthusiasts.
+                        </p>
+                        <p>
+                            Every bouquet we create tells a story. Our dedicated team of florists sources the freshest blooms from local farms and international growers, ensuring each arrangement is a masterpiece of color, texture, and fragrance.
+                        </p>
+                        <p>
+                            We believe in sustainable practices and supporting our community. That's why we partner with local growers whenever possible and use eco-friendly packaging for all our deliveries.
+                        </p>
+                    </div>
+                    
+                    <div class="reveal reveal-delay-3 mt-8 flex flex-wrap gap-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-full bg-sage/10 flex items-center justify-center">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A9E7E" stroke-width="2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                </svg>
+                            </div>
+                            <span class="text-forest font-medium">Quality Guaranteed</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-full bg-sage/10 flex items-center justify-center">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A9E7E" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                            </div>
+                            <span class="text-forest font-medium">Local Delivery</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ========================================
+         Contact Section
+         ======================================== -->
+    <section id="contact" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <!-- Contact Form -->
+                <div>
+                    <p class="reveal text-sage font-medium tracking-widest uppercase mb-3">Get in Touch</p>
+                    <h2 class="reveal reveal-delay-1 font-display text-4xl sm:text-5xl text-forest mb-6">We'd Love to<br>Hear From You</h2>
+                    <p class="reveal reveal-delay-2 text-forest/60 mb-8">
+                        Have a question, special request, or just want to say hello? Drop us a message and we'll get back to you within 24 hours.
+                    </p>
+                    
+                    <form id="contactForm" class="reveal reveal-delay-3 space-y-6">
+                        <div>
+                            <label for="name" class="block text-forest font-medium mb-2">Your Name</label>
+                            <input 
+                                type="text" 
+                                id="name" 
+                                name="name" 
+                                class="form-input" 
+                                placeholder="Enter your name"
+                                required
+                            >
+                        </div>
+                        <div>
+                            <label for="email" class="block text-forest font-medium mb-2">Email Address</label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                class="form-input" 
+                                placeholder="Enter your email"
+                                required
+                            >
+                        </div>
+                        <div>
+                            <label for="message" class="block text-forest font-medium mb-2">Your Message</label>
+                            <textarea 
+                                id="message" 
+                                name="message" 
+                                rows="5" 
+                                class="form-input resize-none" 
+                                placeholder="What would you like to tell us?"
+                                required
+                            ></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            Send Message
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Map & Info -->
+                <div class="reveal reveal-delay-4">
+                    <!-- Map Container -->
+                    <div class="rounded-2xl overflow-hidden shadow-lg h-72 lg:h-80 mb-8 bg-blush">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d387193.30596698663!2d-74.25986548248684!3d40.69714941932609!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2s!4v1645000000000!5m2!1sen!2s" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy"
+                            title="Store location map"
+                        ></iframe>
+                    </div>
+                    
+                    <!-- Contact Info Cards -->
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="w-12 h-12 rounded-full bg-sage/10 flex items-center justify-center mb-4">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A9E7E" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                            </div>
+                            <h3 class="font-display text-lg text-forest mb-1">Visit Us</h3>
+                            <p class="text-forest/60 text-sm">123 Bloom Street<br>New York, NY 10001</p>
+                        </div>
+                        
+                        <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="w-12 h-12 rounded-full bg-sage/10 flex items-center justify-center mb-4">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A9E7E" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                            </div>
+                            <h3 class="font-display text-lg text-forest mb-1">Opening Hours</h3>
+                            <p class="text-forest/60 text-sm">Mon - Sat: 9AM - 7PM<br>Sunday: 10AM - 5PM</p>
+                        </div>
+                        
+                        <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="w-12 h-12 rounded-full bg-sage/10 flex items-center justify-center mb-4">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A9E7E" stroke-width="2">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="font-display text-lg text-forest mb-1">Phone</h3>
+                            <p class="text-forest/60 text-sm">+1 (555) 123-4567</p>
+                        </div>
+                        
+                        <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="w-12 h-12 rounded-full bg-sage/10 flex items-center justify-center mb-4">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A9E7E" stroke-width="2">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </div>
+                            <h3 class="font-display text-lg text-forest mb-1">Email</h3>
+                            <p class="text-forest/60 text-sm">hello@minnimin.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ========================================
+         Footer
+         ======================================== -->
+    <footer class="bg-forest text-white py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12">
+                <!-- Brand -->
+                <div class="lg:col-span-2">
+                    <h3 class="font-display text-3xl mb-4">MIN NI MIN</h3>
+                    <p class="text-white/60 max-w-md mb-6">
+                        Bringing nature's beauty to your doorstep. Every bloom tells a story, every arrangement creates a memory.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-sage transition-colors" aria-label="Instagram">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-sage transition-colors" aria-label="Facebook">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-sage transition-colors" aria-label="Pinterest">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M8 12a4 4 0 1 1 8 0c0 3-2 5-4 5s-2-2-4-5"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-medium text-lg mb-4">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-white/60 hover:text-sage-light transition-colors">Home</a></li>
+                        <li><a href="#products" class="text-white/60 hover:text-sage-light transition-colors">Products</a></li>
+                        <li><a href="#about" class="text-white/60 hover:text-sage-light transition-colors">About Us</a></li>
+                        <li><a href="#contact" class="text-white/60 hover:text-sage-light transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Services -->
+                <div>
+                    <h4 class="font-medium text-lg mb-4">Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-white/60 hover:text-sage-light transition-colors">Wedding Flowers</a></li>
+                        <li><a href="#" class="text-white/60 hover:text-sage-light transition-colors">Corporate Events</a></li>
+                        <li><a href="#" class="text-white/60 hover:text-sage-light transition-colors">Same-Day Delivery</a></li>
+                        <li><a href="#" class="text-white/60 hover:text-sage-light transition-colors">Subscriptions</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 mt-12 pt-8 text-center text-white/40 text-sm">
+                <p>2024 MIN NI MIN. All rights reserved. Made with care for beautiful moments.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Item added to cart</div>
+    
+    <!-- ========================================
+         JavaScript
+         ======================================== -->
+    <script>
+        // ========================================
+        // Product Data
+        // ========================================
+        const products = [
+            {
+                id: 1,
+                name: "Rose Garden Bouquet",
+                price: 45.00,
+                category: "bouquet",
+                image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=400&h=500&fit=crop",
+                description: "A romantic arrangement of premium roses"
+            },
+            {
+                id: 2,
+                name: "Spring Meadow",
+                price: 55.00,
+                category: "bouquet",
+                image: "https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=400&h=500&fit=crop",
+                description: "Fresh seasonal wildflowers"
+            },
+            {
+                id: 3,
+                name: "Elegant Peony",
+                price: 65.00,
+                category: "bouquet",
+                image: "https://images.unsplash.com/photo-1527061011665-3652c757a4d4?w=400&h=500&fit=crop",
+                description: "Luxurious peonies in soft pink"
+            },
+            {
+                id: 4,
+                name: "Sunflower Splash",
+                price: 38.00,
+                category: "bouquet",
+                image: "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?w=400&h=500&fit=crop",
+                description: "Bright and cheerful sunflowers"
+            },
+            {
+                id: 5,
+                name: "White Orchid",
+                price: 35.00,
+                category: "single",
+                image: "https://images.unsplash.com/photo-1566836610593-62a64888a216?w=400&h=500&fit=crop",
+                description: "Elegant single orchid stem"
+            },
+            {
+                id: 6,
+                name: "Tulip Bundle",
+                price: 28.00,
+                category: "single",
+                image: "https://images.unsplash.com/photo-1520763185298-1b434c919102?w=400&h=500&fit=crop",
+                description: "Fresh Dutch tulips"
+            },
+            {
+                id: 7,
+                name: "Table Centerpiece",
+                price: 75.00,
+                category: "arrangement",
+                image: "https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=400&h=500&fit=crop",
+                description: "Perfect for special occasions"
+            },
+            {
+                id: 8,
+                name: "Modern Vase Design",
+                price: 85.00,
+                category: "arrangement",
+                image: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=400&h=500&fit=crop",
+                description: "Contemporary floral art"
+            },
+            {
+                id: 9,
+                name: "Lavender Dreams",
+                price: 32.00,
+                category: "single",
+                image: "https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=400&h=500&fit=crop",
+                description: "Calming lavender bunches"
+            }
+        ];
+        
+        // ========================================
+        // State Management
+        // ========================================
+        let cart = [];
+        let currentCategory = 'all';
+        
+        // ========================================
+        // DOM Elements - Initialize after defining
+        // ========================================
+        let cartBtn, cartSidebar, cartOverlay, closeCart, cartItems, cartTotal, cartCount;
+        let mobileMenuBtn, mobileMenu, closeMobileMenu;
+        let productsGrid, categoryBtns;
+        let contactForm, toast;
+        let navLinks;
+        
+        // ========================================
+        // Initialize DOM Elements
+        // ========================================
+        function initializeElements() {
+            cartBtn = document.getElementById('cartBtn');
+            cartSidebar = document.getElementById('cartSidebar');
+            cartOverlay = document.getElementById('cartOverlay');
+            closeCart = document.getElementById('closeCart');
+            cartItems = document.getElementById('cartItems');
+            cartTotal = document.getElementById('cartTotal');
+            cartCount = document.getElementById('cartCount');
+            mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            mobileMenu = document.getElementById('mobileMenu');
+            closeMobileMenu = document.getElementById('closeMobileMenu');
+            productsGrid = document.getElementById('productsGrid');
+            categoryBtns = document.querySelectorAll('.category-btn');
+            contactForm = document.getElementById('contactForm');
+            toast = document.getElementById('toast');
+            navLinks = document.querySelectorAll('.nav-link');
+        }
+        
+        // ========================================
+        // Render Products
+        // ========================================
+        function renderProducts(category = 'all') {
+            if (!productsGrid) return;
+            
+            const filteredProducts = category === 'all' 
+                ? products 
+                : products.filter(p => p.category === category);
+            
+            productsGrid.innerHTML = filteredProducts.map((product, index) => `
+                <div class="reveal reveal-delay-${Math.min(index % 3 + 1, 6)}">
+                    <article class="product-card">
+                        <div class="relative aspect-[4/5] overflow-hidden">
+                            <img 
+                                src="${product.image}" 
+                                alt="${product.name}"
+                                class="w-full h-full object-cover"
+                                loading="lazy"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-forest/20 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-sage text-xs font-medium uppercase tracking-wider">${product.category}</span>
+                            <h3 class="font-display text-xl text-forest mt-1 mb-1">${product.name}</h3>
+                            <p class="text-forest/50 text-sm mb-4">${product.description}</p>
+                            <div class="flex items-center justify-between">
+                                <span class="font-display text-2xl text-sage">$${product.price.toFixed(2)}</span>
+                                <button 
+                                    onclick="addToCart(${product.id})"
+                                    class="btn-primary text-sm py-2 px-4"
+                                    aria-label="Add ${product.name} to cart"
+                                >
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            `).join('');
+            
+            // Re-initialize reveal animations for new elements
+            initRevealAnimations();
+        }
+        
+        // ========================================
+        // Cart Functions
+        // ========================================
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            updateCart();
+            showToast('Item added to cart');
+        }
+        
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+        
+        function updateQuantity(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+            
+            item.quantity += delta;
+            
+            if (item.quantity <= 0) {
+                removeFromCart(productId);
+            } else {
+                updateCart();
+            }
+        }
+        
+        function updateCart() {
+            if (!cartItems || !cartTotal || !cartCount) return;
+            
+            // Update cart count badge
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            cartCount.classList.toggle('hidden', totalItems === 0);
+            
+            // Update cart total
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.textContent = `$${total.toFixed(2)}`;
+            
+            // Update cart items display
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-center text-gray-400 py-12">Your cart is empty</p>';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="flex gap-4 py-4 border-b border-blush-dark/30">
+                        <div class="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0">
+                            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-display text-forest">${item.name}</h4>
+                            <p class="text-sage font-medium">$${item.price.toFixed(2)}</p>
+                            <div class="flex items-center gap-3 mt-2">
+                                <button 
+                                    onclick="updateQuantity(${item.id}, -1)"
+                                    class="w-7 h-7 rounded-full border border-blush-dark flex items-center justify-center text-forest hover:bg-blush transition-colors"
+                                    aria-label="Decrease quantity"
+                                >
+                                    -
+                                </button>
+                                <span class="text-forest font-medium">${item.quantity}</span>
+                                <button 
+                                    onclick="updateQuantity(${item.id}, 1)"
+                                    class="w-7 h-7 rounded-full border border-blush-dark flex items-center justify-center text-forest hover:bg-blush transition-colors"
+                                    aria-label="Increase quantity"
+                                >
+                                    +
+                                </button>
+                            </div>
+                        </div>
+                        <button 
+                            onclick="removeFromCart(${item.id})"
+                            class="text-forest/40 hover:text-rose transition-colors"
+                            aria-label="Remove item"
+                        >
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                            </svg>
+                        </button>
+                    </div>
+                `).join('');
+            }
+        }
+        
+        // ========================================
+        // Toast Notification
+        // ========================================
+        function showToast(message) {
+            if (!toast) return;
+            toast.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+        
+        // ========================================
+        // Scroll Reveal Animation
+        // ========================================
+        function initRevealAnimations() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            reveals.forEach(el => observer.observe(el));
+        }
+        
+        // ========================================
+        // Navigation Active State
+        // ========================================
+        function updateActiveNav() {
+            if (!navLinks) return;
+            
+            const sections = document.querySelectorAll('section[id]');
+            const scrollPos = window.scrollY + 100;
+            
+            sections.forEach(section => {
+                const top = section.offsetTop;
+                const height = section.offsetHeight;
+                const id = section.getAttribute('id');
+                
+                if (scrollPos >= top && scrollPos < top + height) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
+        
+        // ========================================
+        // Event Listeners Setup
+        // ========================================
+        function setupEventListeners() {
+            // Cart toggle
+            if (cartBtn && cartSidebar && cartOverlay) {
+                cartBtn.addEventListener('click', () => {
+                    cartSidebar.classList.add('active');
+                    cartOverlay.style.opacity = '1';
+                    cartOverlay.style.pointerEvents = 'auto';
+                });
+            }
+            
+            if (closeCart && cartSidebar && cartOverlay) {
+                closeCart.addEventListener('click', () => {
+                    cartSidebar.classList.remove('active');
+                    cartOverlay.style.opacity = '0';
+                    cartOverlay.style.pointerEvents = 'none';
+                });
+            }
+            
+            if (cartOverlay && cartSidebar) {
+                cartOverlay.addEventListener('click', () => {
+                    cartSidebar.classList.remove('active');
+                    cartOverlay.style.opacity = '0';
+                    cartOverlay.style.pointerEvents = 'none';
+                });
+            }
+            
+            // Mobile menu
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.add('active');
+                });
+            }
+            
+            if (closeMobileMenu && mobileMenu) {
+                closeMobileMenu.addEventListener('click', () => {
+                    mobileMenu.classList.remove('active');
+                });
+            }
+            
+            // Mobile menu links
+            if (mobileMenu) {
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.remove('active');
+                    });
+                });
+            }
+            
+            // Category filter
+            if (categoryBtns) {
+                categoryBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        // Update active state
+                        categoryBtns.forEach(b => {
+                            b.classList.remove('active', 'bg-sage', 'text-white', 'border-sage');
+                            b.classList.add('border-blush-dark', 'text-forest/70');
+                        });
+                        btn.classList.add('active', 'bg-sage', 'text-white', 'border-sage');
+                        btn.classList.remove('border-blush-dark', 'text-forest/70');
+                        
+                        // Filter products
+                        currentCategory = btn.dataset.category;
+                        renderProducts(currentCategory);
+                    });
+                });
+            }
+            
+            // Contact form
+            if (contactForm) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    showToast('Message sent successfully!');
+                    contactForm.reset();
+                });
+            }
+            
+            // Scroll events
+            window.addEventListener('scroll', updateActiveNav);
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (cartSidebar && cartSidebar.classList.contains('active')) {
+                        cartSidebar.classList.remove('active');
+                        if (cartOverlay) {
+                            cartOverlay.style.opacity = '0';
+                            cartOverlay.style.pointerEvents = 'none';
+                        }
+                    }
+                    if (mobileMenu && mobileMenu.classList.contains('active')) {
+                        mobileMenu.classList.remove('active');
+                    }
+                }
+            });
+        }
+        
+        // ========================================
+        // Initialize Application
+        // ========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize all DOM element references first
+            initializeElements();
+            
+            // Then setup everything else
+            renderProducts();
+            updateCart();
+            initRevealAnimations();
+            setupEventListeners();
+            updateActiveNav();
+        });
+    </script>
+<div id="chatbot-widget" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; font-family: sans-serif;">
+    <button id="chat-button" style="width: 60px; height: 60px; border-radius: 50%; background: #8B7355; border: none; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; transition: transform 0.3s;">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+    </button>
+
+    <div id="chat-window" style="display: none; position: absolute; bottom: 80px; right: 0; width: 350px; height: 500px; background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.15); border: 1px solid #E8E0D5;">
+        <div style="background: #8B7355; padding: 15px; color: white; display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-weight: 500;">Noeul Assistant</span>
+            <button id="close-chat" style="background: none; border: none; color: white; cursor: pointer; font-size: 20px;">×</button>
+        </div>
+        <iframe src="https://5e571cb1ac9b1a80f7.gradio.live" width="100%" height="440px" frameborder="0"></iframe>
+    </div>
+</div>
+
+<script>
+    const chatButton = document.getElementById('chat-button');
+    const chatWindow = document.getElementById('chat-window');
+    const closeChat = document.getElementById('close-chat');
+
+    chatButton.addEventListener('click', () => {
+        chatWindow.style.display = chatWindow.style.display === 'none' ? 'block' : 'none';
+        chatButton.style.transform = chatWindow.style.display === 'block' ? 'rotate(90deg)' : 'rotate(0deg)';
+    });
+
+    closeChat.addEventListener('click', () => {
+        chatWindow.style.display = 'none';
+        chatButton.style.transform = 'rotate(0deg)';
+    });
+</script>
+</body>
+</html>
